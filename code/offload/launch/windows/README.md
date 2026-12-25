@@ -2,7 +2,7 @@
 
 These scripts are prepared on Controller, CPU only. The default and `--dry-run` print the full
 command plan without executing commands, reading a Spark, starting processes or creating results.
-Only Deepseek / coordinator runs `--execute`, after independent review and staging the merged
+Only the coordinator runs `--execute`, after independent review and staging the merged
 checkout. No runner opens/closes the Spark window, restores production or promotes a candidate.
 
 ```bash

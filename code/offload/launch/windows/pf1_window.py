@@ -1,6 +1,6 @@
 """PF1-WINDOW coordinator runner: HOLD, stage, matched OFF arms, gate, traced ON arms, ALWAYS W8 restore.
 
-Dry plan by default (no command, network or file). Only Deepseek / coordinator runs --execute, after review and
+Dry plan by default (no command, network or file). Only the coordinator runs --execute, after review and
 staging. Records numbers and hashes only: no prompt or generated text is saved. See
 offload/prefill_maxlen/PF1-WINDOW.md (coordinator sheet), PF1-WINDOW-DESIGN.md and PF1-WINDOW-RECONCILE.md.
 """
