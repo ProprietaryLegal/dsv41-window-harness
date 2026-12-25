@@ -1,4 +1,4 @@
-"""WIN2 back-to-back (chain) mode (NDM 2026-10-27: "We do not need to keep restoring production -- go window after window").
+"""WIN2 back-to-back (chain) mode (the owner, 2026-10-27: production need not be restored between two windows).
 
 Coordinator-only. A chained window still opens and closes its own HOLD and keeps every fence, quiet and absence proof;
 at a SUCCESSFUL end it leaves production DOWN (no W8 restore, no post-close watch) and writes MARKER. The next chained
@@ -13,7 +13,7 @@ and touch nothing. chain_prev_ok.sh runs that abort on any refusal while the mar
 
 Hold placeholders (WIN2-R2 rule from R-PC1/R-PP4; WIN2-R3 root fix of R-NBW's defect): a tmux `dsv41-hold` session
 running "vllm serve [DSV41-OFFLOAD hold] owner=<chain owner>" stays up on both Sparks for the whole chain, so other users
-(NVO drama3, the local-law queue) never see the Sparks as free while production is down. These CHAIN placeholders live on
+(another client, the drafting queue) never see the Sparks as free while production is down. These CHAIN placeholders live on
 the DEFAULT tmux socket and outlive every window scope: the runner starts them from its own unscoped process over plain
 ssh (`placeholders_up`, refused inside a scoped_remote scope) before the first fence of its `-hold` scope, whose own
 placeholder sits on that scope's private socket and dies with the fence. Every probe uses the absolute tmux binary on the
@@ -52,7 +52,7 @@ MARKER = Path(os.environ.get('DSV41_CHAIN_MARKER') or '/opt/dsv41/campaigns/DSV4
 SCHEMA = 'dsv41-chain-v1'
 PRODUCTION_MODELS = os.environ.get('DSV41_CHAIN_PRODUCTION_URL') or 'http://HEAD_IP:8000/v1/models'
 K1_CAP = 327680
-COORDINATOR = 'Deepseek/coordinator'
+COORDINATOR = 'window/coordinator'
 PLACEHOLDER_HOSTS = ('sparkhead', 'sparkworker-wired')
 PLACEHOLDER_SESSION = 'dsv41-hold'
 PLACEHOLDER_TITLE = 'vllm serve [DSV41-OFFLOAD hold]'
@@ -508,7 +508,7 @@ def abort(out: Path, *, hold: Callable[[], bool] = hold_exists, recover: Recover
 
     No marker -> nothing to do. A HOLD exists (or its probe fails) -> ALERT and touch nothing: its owner, or the
     coordinator by hand, restores. Production serving (S96 FIX 2a: the recovery would drain it, open a HOLD that pauses
-    K24 and refuse at the guarded stop) -> ALERT and touch nothing. A previous automatic abort of this chain that did not
+    the drafting client and refuse at the guarded stop) -> ALERT and touch nothing. A previous automatic abort of this chain that did not
     end RESTORED + watch PASS (S96 FIX 2b: one automatic recovery per stopped chain, the post-close watch rule) -> ALERT;
     `abort --again` by hand forgets it. Otherwise the strict W8 restore (start, check, close; `_recover_production`), then the
     15-minute post-close watch; end_chain() (chain placeholders down, then the marker) ONLY when every W8 step verified

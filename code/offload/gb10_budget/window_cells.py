@@ -83,7 +83,7 @@ CELLS = {c.name: c for c in (
     Cell('prof-32k-b1', ('32k-0',), ('prefill-early', 'decode'), estimate_s=150),
     Cell('prof-32k-b4', B4, ('decode',), estimate_s=240),
     Cell('prof-150k-b1', ('150k',), ('prefill-late', 'decode'), estimate_s=240),
-    # WIN2 (Fable review): multi-user and long-answer controls; not in ORDER, so existing windows are unchanged.
+    # WIN2 (independent review): multi-user and long-answer controls; not in ORDER, so existing windows are unchanged.
     # mixed: three 32K decoders start (MEASURED 32K B1 TTFT ~14.5-15.4 s each; B3 contends), the 150K document arrives
     # only after all three are decoding (MEASURED 150K TTFT 69 s alone, 117 s beside two decoders in PC1): ~300 s.
     Cell('ctl-mixed150k-4user', ('32k-1', '32k-2', '32k-3', '150k'), late=1, estimate_s=300),

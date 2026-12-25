@@ -1,4 +1,4 @@
-"""WIN2 greedy refinement (Fable review): distribution check at the first greedy divergence.
+"""WIN2 greedy refinement (independent review): distribution check at the first greedy divergence.
 
 A near-tie only says the two competing tokens were close. This adds the question "did the whole next-token
 distribution change?": in a control/candidate/control window the candidate arm's greedy check records the top-20 and

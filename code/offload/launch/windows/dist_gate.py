@@ -46,7 +46,7 @@ KL_FACTOR = 1.5
 BOOTSTRAP = 2000
 BOOTSTRAP_SEED = 20261027
 TOP1_ALPHA = 0.01
-COORDINATOR = 'Deepseek/coordinator'
+COORDINATOR = 'window/coordinator'
 
 
 @dataclass(frozen=True)

@@ -46,7 +46,7 @@ SCHEMA = 'dsv41-aa-pilot-v1'
 PILOT_CELLS = ('seeded-short-b1', 'seeded-32k-b1', 'seeded-32k-b2', 'seeded-32k-b3')
 METRICS = {'decode_tps': True, 'ms_per_round': False, 'accepted_per_round': True}
 DIST_SUBSET = ('short', '32k')
-COORDINATOR = 'Deepseek/coordinator'
+COORDINATOR = 'window/coordinator'
 
 # ---------------------------------------------------------------- DP-2 bridging cell (report-only, start A)
 BENCH2 = Path(__file__).resolve().parents[2] / 'bench/bench2.py'

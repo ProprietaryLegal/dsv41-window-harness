@@ -1,7 +1,7 @@
 # WIN2 — fairer, deeper measurement and back-to-back windows
 
-NDM 2026-10-27: "Fairer win rule is essential", "Do better deeper testing and measuring", "go window after window".
-Method source: Fable review (roadmap section "Independent review 2026-10-27 (Fable)", e8e3e3a).
+Asked for by the owner on 2026-10-27: a fairer win rule, deeper testing and measuring, and one window after the other.
+Method source: the independent review of 2026-10-27 (e8e3e3a).
 
 ## Rule `win2-v1`, revision 3 (`decision_v2.py`)
 
@@ -133,7 +133,7 @@ Read: with no start drift the rule is fair (false WIN <= 0.6 %, false LOSS 1.3-2
 the A/A check costs ~5 % power (it is itself a 5 % test). Unregistered start drift makes false calls common, and C/X
 (no A/A) is worse: keep C/X/C and register start_sd from the pilot.
 
-## Process rules as code (WIN2-R3; F-METHOD §3.2; adoption is NDM's decision 1)
+## Process rules as code (WIN2-R3; F-METHOD §3.2; adoption is the owner's decision 1)
 
 1. **Smoke start** (`smoke_start.py`). Per candidate arm: start_exp.sh, /health + /v1/models, one greedy prompt, one
    64-token seeded request whose speculative rounds must move, then the arm is ALWAYS stopped (a stop failure raises:
@@ -149,7 +149,7 @@ the A/A check costs ~5 % power (it is itself a 5 % test). Unregistered start dri
    `status` is COMPLETE, INCONCLUSIVE, NOT A CANDIDATE or CANDIDATE. Windows that stopped (INCOMPLETE, whatever their
    pre-filled decision says), admission windows and smoke starts do not count. From the third window on, it needs a new
    hypothesis dated after the latest counted window: `experiments/<LANE>/hypothesis-<n>.md` with a UTC timestamp in its
-   first lines, a register line `HYPOTHESIS <LANE> ... <UTC>` in LANES.md, or NDM's `WINDOW-CAP OVERRIDE <LANE> <UTC>`.
+   first lines, a register line `HYPOTHESIS <LANE> ... <UTC>` in LANES.md, or the owner's `WINDOW-CAP OVERRIDE <LANE> <UTC>`.
    On the 2026-10-27 history (since 2026-10-26), PC1 and UP3 would already need a hypothesis; NBW, PP4 and DEP1 would not.
 3. **2x resolution filter** (`resolution.py --cell --metric --design unpaired:AvB|pairs:N|seeded:N --expected-gain
    --max-tokens --clock --commit [--diff-cv]`; exit 0 QUEUE, 2 REFUSE). The half-width comes from the archive per
@@ -291,7 +291,7 @@ refuses a v3 chain.
 - Coordinator sets `WINDOW_CHAIN=1` for every window of a chain and `WINDOW_CHAIN_LAST=1` on the last one.
 - **Hold placeholders stay up for the whole chain** (coordinator rule, from R-PC1 / R-PP4; WIN2-R3 root fix of the
   defect R-NBW proved in `scratch/RNBW/placeholder-proof.txt`). Between chained windows there is no HOLD file, so the
-  placeholders are what keep NVO drama3 and the local-law queue off the Sparks while production is down.
+  placeholders are what keep the other clients off the Sparks while production is down.
   - **Two kinds.** A window's own placeholder (made by `hold_admission.open_script` inside its `-hold` scope) lives on
     that scope's PRIVATE tmux socket (the scoped_remote tmux shim) and dies when the scope is fenced: it covers one
     window only. The **chain placeholder** is a tmux `dsv41-hold` session on the Spark's DEFAULT socket running
@@ -352,14 +352,14 @@ refuses a v3 chain.
     distinct IDENTICAL greedy) plus the 15-minute post-close watch, and runs `end_chain()` (placeholders down, marker
     cleared) only on RESTORED + watch PASS.
     With a HOLD present it alerts and touches nothing; so it does while production is serving (S96 FIX 2a: the recovery
-    would drain it, open a HOLD that pauses K24 and refuse at the guarded stop), and when an earlier automatic abort of
+    would drain it, open a HOLD that pauses the drafting client and refuse at the guarded stop), and when an earlier automatic abort of
     the same stopped chain did not end RESTORED + watch PASS (S96 FIX 2b: ONE automatic recovery per stopped chain, the
     post-close watch rule; record `<marker>.abort`, removed by the chain's end). Never write "NOT NEEDED: production
     untouched" in this case;
   - `'none'`: no HOLD and no marker; production was not touched.
   `chain.restore_required(stopped, hold_written)` is `end_action(...) in ('restore', 'abort')`.
 - **Coordinator gate**: `offload/launch/windows/chain_prev_ok.sh` replaces campaign `launch/prev-ok.sh` for chained windows.
-  It is coordinator-only (S96 FIX 1): without `WINDOW_COORDINATOR=Deepseek/coordinator` it exits 2 at once, before any
+  It is coordinator-only (S96 FIX 1): without `WINDOW_COORDINATOR=window/coordinator` it exits 2 at once, before any
   wait or probe, because its chain abort needs it; **every RUN template exports WINDOW_COORDINATOR before the gate**
   (campaign `launch/PC1-W2-RUN.sh` and R-UPF/R-UP3 `offload/upfix/launch/UPF-RUN.sh` export it after the gate today and
   must move the export up). Exit 0 admits; exit 2 is a refusal with no chain marker (as prev-ok.sh); **exit 3 is `CHAIN STOPPED: PRODUCTION DOWN`**:
@@ -374,7 +374,7 @@ refuses a v3 chain.
   and runs once more. By hand:
   `python -m offload.launch.windows.chain placeholders [--owner X]` (probe both Sparks) and, after a verified restore +
   watch PASS, `WINDOW_COORDINATOR=... python -m offload.launch.windows.chain end [--owner X]`.
-- The legal pipeline is down for the whole chain (NDM accepts this while building). The last window, or any stop,
+- The legal pipeline is down for the whole chain (the owner accepts this while building). The last window, or any stop,
   brings production back with the strict six-IDENTICAL W8.
 - Window re-scoring (`python -m offload.launch.windows.win2_history reanalyze --decision C1 [--decision C2] <window>`)
   uses decide_window's cell rule, refuses more than two decision cells, treats roles `control`, `K`, `off` (TV1) and
@@ -421,7 +421,7 @@ cache salt and measures KL(control || candidate) over shared top-20 + OTHER (UP2
    cell's profile and state in the promotion which profile it relies on; call `window_cap` from the launcher and
    `resolution` on the pre-registration (`expected_gain` per decision cell); add the smoke start (`x_first` in a single
    window, `chain_head` at a chain's head); register `start_sd` / `--diff-cv` once the seeded A/A pilot has measured them.
-7. Greedy: keep the runner's registered near-tie limit (0.9 general, 1.1 PP4 and DEP1 fixed2 per NDM) and, where the
+7. Greedy: keep the runner's registered near-tie limit (0.9 general, 1.1 PP4 and DEP1 fixed2 per the owner) and, where the
    window has a following control start, the opt-in KL check.
 
 ## Rehearsal before the first Spark window (design note; not built)

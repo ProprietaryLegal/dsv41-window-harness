@@ -34,7 +34,7 @@ SMOKE_SCHEMA = 'dsv41-smoke-v1'
 SMOKE_SEED = 990_001
 SMOKE_TOKENS = 64
 SMOKE_BUDGET_S = 15 * 60.0          # 6.8 min MEASURED start + ~1.5 min checks, with margin
-COORDINATOR = 'Deepseek/coordinator'
+COORDINATOR = 'window/coordinator'
 STAGES = ('start', 'healthy', 'greedy', 'seeded', 'stop')
 
 

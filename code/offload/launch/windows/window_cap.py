@@ -9,7 +9,7 @@ kind 'admission'/'smoke') never count.
 A new hypothesis is any of, dated (an ISO UTC timestamp within its first lines) after the latest counted window:
 - `<experiments>/<LANE>/hypothesis-<n>.md` (default experiments root: the campaign's `experiments/`);
 - a line of the lane register (LANES.md) containing `HYPOTHESIS <LANE>`;
-- NDM's written override: a register line containing `WINDOW-CAP OVERRIDE <LANE>`.
+- The owner's written override: a register line containing `WINDOW-CAP OVERRIDE <LANE>`.
 Launchers call `python -m offload.launch.windows.window_cap <LANE>`: exit 0 ALLOW, 2 REFUSE. Read only.
 """
 from __future__ import annotations
@@ -111,7 +111,7 @@ def check(lane: str, *, prefixes: Sequence[str] | None = None, since: float, cam
         result['verdict'] = 'REFUSE'
         result['reason'] = (f'{len(windows)} measurement windows since adoption (cap {CAP}); write '
                             f'experiments/{lane}/hypothesis-{len(windows)}.md (dated) or a register line '
-                            f'"HYPOTHESIS {lane} <UTC>" after {windows[-1]["window"]}, or NDM "WINDOW-CAP OVERRIDE {lane} <UTC>"')
+                            f'"HYPOTHESIS {lane} <UTC>" after {windows[-1]["window"]}, or the owner "WINDOW-CAP OVERRIDE {lane} <UTC>"')
     return result
 
 

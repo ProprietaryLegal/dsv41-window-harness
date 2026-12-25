@@ -1,4 +1,4 @@
-"""WIN2 fairer decision rule (NDM 2026-10-27 "Fairer win rule is essential"; Fable review e8e3e3a).
+"""WIN2 fairer decision rule (asked for by the owner on 2026-10-27; independent review e8e3e3a).
 
 Pure arithmetic over per-repeat values the runners already record; no host, file or network access except the
 explicit archive helpers. One value per repeat per arm. Gains are oriented so that positive always means better.

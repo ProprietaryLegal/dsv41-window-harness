@@ -104,7 +104,7 @@ def test_cli_passes_the_registered_near_tie_limit(tmp_path: Path, monkeypatch: p
         return {'checks': [], 'identical': 6, 'near_tie': 0}
     monkeypatch.setattr(nbw, 'greedy', fake_greedy)
     monkeypatch.setattr(nbw, 'greedy_inputs', lambda: (['p'] * 6, [{'i': i, 'text': 't'} for i in range(6)]))
-    monkeypatch.setenv('WINDOW_COORDINATOR', 'Deepseek/coordinator')
+    monkeypatch.setenv('WINDOW_COORDINATOR', 'window/coordinator')
     out = tmp_path / 'greedy.json'
     assert nbw.main(['--execute', '--mode', 'greedy', '--output', str(out), '--deadline-utc', '9999999999', *extra]) == 0
     assert seen == [expected] and record(cast(Json, json.loads(out.read_text())))['identical'] == 6

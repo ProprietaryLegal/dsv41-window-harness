@@ -1,6 +1,6 @@
 #!/bin/bash
 # WIN2 chain-aware version of the coordinator's prev-ok gate (campaign launch/prev-ok.sh), for adoption by the coordinator.
-# Usage: WINDOW_COORDINATOR=Deepseek/coordinator chain_prev_ok.sh PREV_TMUX PREV_FILE|-   (coordinator-only, S96 FIX 1)
+# Usage: WINDOW_COORDINATOR=window/coordinator chain_prev_ok.sh PREV_TMUX PREV_FILE|-   (coordinator-only, S96 FIX 1)
 # Same as prev-ok: wait for PREV_TMUX, no HOLD, no stale containers. The previous window must have ended EITHER restored
 # with watch PASS (normal) OR chained (WINDOW_CHAIN=1, summary 'chain' == 'CHAINED', marker present). Production must be
 # serving K1 unless the chain marker says it is intentionally down (python -m offload.launch.windows.chain gate).
@@ -14,7 +14,7 @@
 set -uo pipefail  # no -e: every refusal goes through refuse()
 # S96 FIX 1: the chain abort below is coordinator-only; refuse at once (before any wait or probe) rather than at a later
 # stop, when the abort would be refused and production would stay down. RUN templates export it BEFORE the gate.
-[ "${WINDOW_COORDINATOR:-}" = Deepseek/coordinator ] || { echo "STOP: chain_prev_ok.sh is coordinator-only; export WINDOW_COORDINATOR=Deepseek/coordinator before the gate (its chain abort needs it)"; exit 2; }
+[ "${WINDOW_COORDINATOR:-}" = window/coordinator ] || { echo "STOP: chain_prev_ok.sh is coordinator-only; export WINDOW_COORDINATOR=window/coordinator before the gate (its chain abort needs it)"; exit 2; }
 PREV_TMUX=$1 PREV_FILE=$2
 C=${DSV41_CHAIN_CAMPAIGN:-/opt/dsv41/campaigns/DSV41-OFFLOAD}
 PY=${DSV41_CHAIN_PY:-/home/operator/miniconda3/bin/python3}

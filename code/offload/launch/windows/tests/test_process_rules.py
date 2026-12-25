@@ -52,7 +52,7 @@ def test_third_window_needs_a_hypothesis_dated_after_the_second(tmp_path: Path) 
 
 
 @pytest.mark.parametrize('line,verdict', [('| HYPOTHESIS PC1 3 | 2026-10-27 18:10 | depth 1 |', 'ALLOW'),
-                                          ('2026-10-27T18:00Z WINDOW-CAP OVERRIDE PC1 (NDM: one more)', 'ALLOW'),
+                                          ('2026-10-27T18:00Z WINDOW-CAP OVERRIDE PC1 (the owner: one more)', 'ALLOW'),
                                           ('2026-10-27T18:00Z HYPOTHESIS PC10 3', 'REFUSE'),
                                           ('HYPOTHESIS PC1 3 (undated)', 'REFUSE')])
 def test_register_line_or_override(tmp_path: Path, line: str, verdict: str) -> None:

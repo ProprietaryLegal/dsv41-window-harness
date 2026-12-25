@@ -5,7 +5,7 @@ fake or an unreachable loopback port.
 CX-1 (S96 FIX 1): chain_prev_ok.sh's automatic abort was refused as coordinator-only when WINDOW_COORDINATOR was not
      exported before the gate (exit 3, nothing restored, marker kept). The gate is now coordinator-only and refuses at
      once; with it, a refusal in the chained state runs the REAL chain_abort.sh.
-CX-2 (S96 FIX 2a): with the marker present and production SERVING, the abort drained production, opened a HOLD (K24
+CX-2 (S96 FIX 2a): with the marker present and production SERVING, the abort drained production, opened a HOLD (the drafting client
      pauses) and failed at the guarded stop. It now ALERTs and touches nothing.
 CX-3 (S96 FIX 2b): the abort was not single-shot; every gate re-ran the W8 recovery after a failed abort. It now runs once
      per stopped chain (the post-close watch rule); `abort --again` by hand, or the chain's end, resets it.
