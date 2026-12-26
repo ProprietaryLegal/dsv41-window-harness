@@ -61,7 +61,7 @@ Tests: 391 passed, 45 failed or errored (distinct tests), 20 skipped (CPU only, 
 Host names are role names (`sparkhead` = rank 0, `sparkworker` = rank 1, `x86host` = the x86 offload host,
 `controller` = the workstation running the harness). Our directories appear as neutral absolute paths under
 `/opt/dsv41` (for example `/opt/dsv41/data`, `/opt/dsv41/campaigns/DSV41-OFFLOAD`); point them at your own locations.
-Replace the graphics card placeholders with the IDs from your machine and set `WINDOW_COORDINATOR` for your deployment. Supply `HARNESS_PYTHON` in `~/.config/dsv41/paths.sh`.
+Replace the card placeholders (`GPU-00000001-…` and `GPU-00000002-…`) with IDs from `nvidia-smi -L`. Set `HARNESS_PYTHON` to your Python interpreter in `~/.config/dsv41/paths.sh`. Source that file and export `HARNESS_PYTHON` and `WINDOW_COORDINATOR=window/coordinator` before running the coordinator scripts.
 
 In the December 25 placeholder checks, two results changed in a test with a three-second deadline. Repeating the original code also produced intermittent failures.
 
