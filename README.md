@@ -2,14 +2,11 @@
 
 > **Retired.** This is a part of a build that is no longer run, kept as a record of the method; for two DGX Sparks use [DGX 2X AmPLIfy](https://github.com/ProprietaryLegal/DGX-2X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-2xDGX-Spark-TP2).
 
-> **DGX sPLIce component.** Part of [DGX sPLIce](https://github.com/ProprietaryLegal/DGX-sPLIce-DeepSeek-V4.1-Flash-2xDGX-Spark-2xRTX3090-drafter-x86-offload): DeepSeek-V4.1-Flash on 2x DGX Spark + 2x RTX 3090 drafter, x86 offload. That repository carries the source as it ran then, the measurements with raw JSON, and the install guide.
+> **DGX sPLIce component.** Part of [DGX sPLIce](https://github.com/ProprietaryLegal/DGX-sPLIce-DeepSeek-V4.1-Flash-2xDGX-Spark-2xRTX3090-drafter-x86-offload): DeepSeek-V4.1-Flash on 2x DGX Spark + 2x RTX 3090 drafter, x86 offload. That repository includes the serving code, measurement tables, the sparkDash JSON file and the install guide.
 
-How PLI Labs measures a candidate change on the same two DGX Spark nodes that serve production, without risking
-production: open a HOLD, stop serving, alternate control and candidate starts, decide with a pre-registered rule, then
-restore production and prove it with six greedy references before closing. This repo is the shared harness ("WIN2") that
-every experiment runner on the DSV41 deployment adopts. Snapshot of the private `offload/win2` lane at `06b505a3656d`
-(2026-10-27), after its third revision (WIN2-R3) landed; the full tree is `lane/win2` in
-[dsv41-offload](https://github.com/ProprietaryLegal/dsv41-offload).
+PLI Labs used WIN2 to test changes on the same two DGX Sparks that served requests. The harness paused service, alternated control and candidate starts, applied a rule chosen in advance, then restored service and checked six greedy references.
+
+This October 27, 2026 snapshot contains revision 3 of the shared harness. The [full archive](https://github.com/ProprietaryLegal/dsv41-offload) records that revision on `lane/win2`.
 
 **Hugging Face:** [Card and files](https://huggingface.co/ProprietaryLegal/dsv41-window-harness) · **Full source:** [dsv41-offload](https://github.com/ProprietaryLegal/dsv41-offload) · **Hub:** [pli-labs](https://github.com/ProprietaryLegal/pli-labs)
 
@@ -20,6 +17,8 @@ every experiment runner on the DSV41 deployment adopts. Snapshot of the private 
 <!-- pli:blurb:end -->
 
 ## What is in `code/`
+
+Paths in the table start at `code/`. Files listed together share the first file’s directory.
 
 | File | Role |
 |---|---|
@@ -36,7 +35,7 @@ every experiment runner on the DSV41 deployment adopts. Snapshot of the private 
 | `offload/launch/windows/dist_gate.py` | R3 distributional gate: top-20 next-token log-probabilities at fixed positions over 64 public-corpus prompts (short, 32K, 150K); token ids and log-probabilities only, no generated text |
 | `offload/launch/windows/aa_pilot.py` | R3 seeded A/A pilot at the end of the restore: the same production configuration measured twice, to register the A/A band |
 | `offload/gb10_budget/test_window_cells_seeded.py` | R3 seeded paired cells: per-request seeds, per-request counters, cold/warm prefix proof |
-| `WIN2.md` | the rule in prose, with its measured no-effect reject and accept rates |
+| [offload/launch/windows/WIN2.md](code/offload/launch/windows/WIN2.md) | the rule in prose, with its measured no-effect reject and accept rates |
 
 ## Lessons the harness encodes
 
@@ -54,8 +53,7 @@ every experiment runner on the DSV41 deployment adopts. Snapshot of the private 
 
 ## Status and tests
 
-Built and unit-tested on CPU; used by the deployment's experiment runners. Revision 3 (seeded paired cells, smoke start,
-two-window cap, resolution filter, distributional gate, A/A pilot) landed on 2026-10-27.
+The October 28 A/A pilot found that identical seeds did not reproduce identical single-stream results across starts. The harness used the measured differences between pairs.
 
 Tests: 391 passed, 45 failed or errored (distinct tests), 20 skipped (CPU only, no network). Of the failures: 39 also fail on the private source commit in the same sandbox (pre-existing: GPU, serving hosts, deployment state, git history a single-commit tree lacks, or an existing failure); 0 pass when their file runs alone; 4 need data on our hosts; 2 need a withheld prompt set or a file outside the data boundary. Per-branch results for the full tree are in `reports/tests/TESTS.md` of
 [dsv41-offload](https://github.com/ProprietaryLegal/dsv41-offload) (`lane/win2`).
@@ -63,10 +61,9 @@ Tests: 391 passed, 45 failed or errored (distinct tests), 20 skipped (CPU only, 
 Host names are role names (`sparkhead` = rank 0, `sparkworker` = rank 1, `x86host` = the x86 offload host,
 `controller` = the workstation running the harness). Our directories appear as neutral absolute paths under
 `/opt/dsv41` (for example `/opt/dsv41/data`, `/opt/dsv41/campaigns/DSV41-OFFLOAD`); point them at your own locations.
-Since 2026-12-25 these are placeholders too: the ids of our graphics cards (`GPU-00000001-…` to `GPU-00000004-…`; put in what `nvidia-smi -L` shows on your machine)
-and the name `window/coordinator` in `WINDOW_COORDINATOR`. The scripts read `~/.config/dsv41/paths.sh`,
-a settings file you write yourself; the only setting they need from it is `HARNESS_PYTHON`, the path of your Python.
-The test files that reach a changed file gave the same results before and after that change.
+Replace the graphics card placeholders with the IDs from your machine and set `WINDOW_COORDINATOR` for your deployment. Supply `HARNESS_PYTHON` in `~/.config/dsv41/paths.sh`.
+
+In the December 25 placeholder checks, two results changed in a test with a three-second deadline. Repeating the original code also produced intermittent failures.
 
 ## Licence
 
