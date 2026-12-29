@@ -1,14 +1,16 @@
 # DSV41 window harness: fenced, paired measurement windows for a production LLM server
 
-> **Retired.** This is a part of a build that is no longer run, kept as a record of the method; for two DGX Sparks use [DGX 2X AmPLIfy](https://github.com/ProprietaryLegal/DGX-2X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-2xDGX-Spark-TP2).
+> **Retired.** PLI Labs retired DGX sPLIce for DeepSeek-V4.1-Flash-1017 on November 5, 2026. For DeepSeek-V4.1-Flash-1214 on two DGX Sparks, see [DGX Megaspeed Honeypot](https://github.com/ProprietaryLegal/DGX-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-EXL3-2xDGX-Spark-TP2) ([weights](https://huggingface.co/ProprietaryLegal/DGX-MegaSpeed-Honeypot-DeepSeek-V4.1-Flash-1214-EXL3-2xDGX-Spark-TP2)).
 
 > **DGX sPLIce component.** Part of [DGX sPLIce](https://github.com/ProprietaryLegal/DGX-sPLIce-DeepSeek-V4.1-Flash-2xDGX-Spark-2xRTX3090-drafter-x86-offload): DeepSeek-V4.1-Flash on 2x DGX Spark + 2x RTX 3090 drafter, x86 offload. That repository includes the serving code, measurement tables, the sparkDash JSON file and the install guide.
 
 PLI Labs used WIN2 to test changes on the same two DGX Sparks that served requests. The harness paused service, alternated control and candidate starts, applied a rule chosen in advance, then restored service and checked six greedy references.
 
-This October 27, 2026 snapshot contains revision 3 of the shared harness. The [full archive](https://github.com/ProprietaryLegal/dsv41-offload) records that revision on `lane/win2`.
+This October 27, 2026 snapshot contains revision 3 of the shared harness. The [full archive](https://github.com/ProprietaryLegal/dsv41-offload) records that revision on [`lane/win2`](https://github.com/ProprietaryLegal/dsv41-offload/tree/lane/win2). The [runner instructions](code/offload/launch/windows/README.md) describe the full checkout. The focused package omits the individual experiment runners.
 
 **Hugging Face:** [Card and files](https://huggingface.co/ProprietaryLegal/dsv41-window-harness) · **Full source:** [dsv41-offload](https://github.com/ProprietaryLegal/dsv41-offload) · **Hub:** [pli-labs](https://github.com/ProprietaryLegal/pli-labs)
+
+The decision rule can be studied independently. A live window needs the full deployment, a coordinator and six reference prompts supplied by the operator.
 
 <!-- pli:blurb:start -->
 
@@ -56,7 +58,7 @@ Paths in the table start at `code/`. Files listed together share the first file�
 The October 28 A/A pilot found that identical seeds did not reproduce identical single-stream results across starts. The harness used the measured differences between pairs.
 
 Tests: 391 passed, 45 failed or errored (distinct tests), 20 skipped (CPU only, no network). Of the failures: 39 also fail on the private source commit in the same sandbox (pre-existing: GPU, serving hosts, deployment state, git history a single-commit tree lacks, or an existing failure); 0 pass when their file runs alone; 4 need data on our hosts; 2 need a withheld prompt set or a file outside the data boundary. Per-branch results for the full tree are in `reports/tests/TESTS.md` of
-[dsv41-offload](https://github.com/ProprietaryLegal/dsv41-offload) (`lane/win2`).
+[dsv41-offload](https://github.com/ProprietaryLegal/dsv41-offload/blob/main/reports/tests/TESTS.md) (`lane/win2`).
 
 Host names are role names (`sparkhead` = rank 0, `sparkworker` = rank 1, `x86host` = the x86 offload host,
 `controller` = the workstation running the harness). Our directories appear as neutral absolute paths under

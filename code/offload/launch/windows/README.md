@@ -1,5 +1,7 @@
 # Coordinator window runners
 
+> The [WIN2 rules](WIN2.md) describe the October 27 revision. This package includes the harness only. The example runners below, including `native_pair.sh`, `native.sh` and `up2_low.sh`, belong to the full checkout. Use the [source archive](https://github.com/ProprietaryLegal/dsv41-offload/tree/lane/win2) for the surrounding deployment files and supply your own reference prompts.
+
 These scripts are prepared on Controller, CPU only. The default and `--dry-run` print the full
 command plan without executing commands, reading a Spark, starting processes or creating results.
 Only the coordinator runs `--execute`, after independent review and staging the merged
